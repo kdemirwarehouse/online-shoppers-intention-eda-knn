@@ -107,7 +107,12 @@ def build_preprocessor(columns: list[str]) -> ColumnTransformer:
         cat_pipe = Pipeline(
             [
                 ("to_str", cast),
-                ("ohe", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=20, sparse_output=False)),
+                (
+                    "ohe",
+                    OneHotEncoder(
+                        handle_unknown="infrequent_if_exist", min_frequency=20, sparse_output=False
+                    ),
+                ),
             ]
         )
         transformers.append(("cat", cat_pipe, cat_cols))
