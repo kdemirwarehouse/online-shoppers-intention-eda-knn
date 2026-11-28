@@ -14,7 +14,7 @@ SEED = 42
 # Small grids keep the whole benchmark reproducible in a few minutes on a laptop.
 PARAM_GRIDS: dict[str, dict[str, list]] = {
     "knn": {
-        "model__n_neighbors": [15, 25, 45, 75],
+        "model__n_neighbors": [15, 25, 45, 75, 125, 200],
         "model__weights": ["uniform", "distance"],
     },
     "logreg": {"model__C": [0.01, 0.1, 1.0, 10.0]},
