@@ -1,6 +1,6 @@
 """Leakage ablation: which of the 'unsafe' columns drives the score?
 
-    python -m shoppers.ablation
+python -m shoppers.ablation
 """
 
 from __future__ import annotations

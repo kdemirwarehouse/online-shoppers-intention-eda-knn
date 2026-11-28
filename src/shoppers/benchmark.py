@@ -70,8 +70,10 @@ def run(feature_set: str, out_dir: Path, models_dir: Path) -> dict:
         PrecisionRecallDisplay.from_predictions(
             y_te, test_scores, name=f"{LABELS[name]} (AP={res['average_precision']:.3f})", ax=ax
         )
-        print(f"[{feature_set}] {name}: AP={res['average_precision']:.3f} "
-              f"P={res['precision']:.3f} R={res['recall']:.3f} thr={thr:.3f}")
+        print(
+            f"[{feature_set}] {name}: AP={res['average_precision']:.3f} "
+            f"P={res['precision']:.3f} R={res['recall']:.3f} thr={thr:.3f}"
+        )
 
     ax.axhline(y_te.mean(), ls="--", c="grey", label=f"Prevalence ({y_te.mean():.3f})")
     ax.set_title(f"Precision-Recall on held-out test ({feature_set})")
@@ -84,14 +86,23 @@ def run(feature_set: str, out_dir: Path, models_dir: Path) -> dict:
     best_name = max(fitted, key=lambda n: fitted[n][2])
     models_dir.mkdir(parents=True, exist_ok=True)
     joblib.dump(
-        {"pipeline": fitted[best_name][0], "threshold": fitted[best_name][1],
-         "features": cols, "model": best_name, "feature_set": feature_set},
+        {
+            "pipeline": fitted[best_name][0],
+            "threshold": fitted[best_name][1],
+            "features": cols,
+            "model": best_name,
+            "feature_set": feature_set,
+        },
         models_dir / f"{feature_set}.joblib",
     )
     results["_meta"] = {
-        "feature_set": feature_set, "features": cols, "best_model_by_cv_ap": best_name,
-        "n_train": int(len(y_tr)), "n_test": int(len(y_te)),
-        "train_prevalence": float(y_tr.mean()), "test_prevalence": float(y_te.mean()),
+        "feature_set": feature_set,
+        "features": cols,
+        "best_model_by_cv_ap": best_name,
+        "n_train": int(len(y_tr)),
+        "n_test": int(len(y_te)),
+        "train_prevalence": float(y_tr.mean()),
+        "test_prevalence": float(y_te.mean()),
     }
     return results
 
@@ -100,10 +111,12 @@ def to_markdown(all_results: dict[str, dict]) -> str:
     lines = []
     for fs, res in all_results.items():
         meta = res["_meta"]
-        lines += [f"### `{fs}`  ({len(meta['features'])} features, test prevalence "
-                  f"{meta['test_prevalence']:.1%})", "",
-                  "| Model | Avg. precision (95% CI) | ROC-AUC | Threshold | Precision | Recall | Brier |",
-                  "|---|---|---|---|---|---|---|"]
+        lines += [
+            f"### `{fs}`  ({len(meta['features'])} features, test prevalence {meta['test_prevalence']:.1%})",
+            "",
+            "| Model | Avg. precision (95% CI) | ROC-AUC | Threshold | Precision | Recall | Brier |",
+            "|---|---|---|---|---|---|---|",
+        ]
         for name in ["baseline", *MODEL_NAMES]:
             r = res[name]
             label = "Prevalence baseline" if name == "baseline" else LABELS[name]
@@ -111,8 +124,10 @@ def to_markdown(all_results: dict[str, dict]) -> str:
             thr = f"{r['threshold']:.3f}" if name != "baseline" else "–"
             prec = f"{r['precision']:.3f}" if name != "baseline" else "–"
             rec = f"{r['recall']:.3f}" if name != "baseline" else "–"
-            lines.append(f"| {label} | {r['average_precision']:.3f}{ci} | {r['roc_auc']:.3f} | "
-                         f"{thr} | {prec} | {rec} | {r['brier']:.3f} |")
+            lines.append(
+                f"| {label} | {r['average_precision']:.3f}{ci} | {r['roc_auc']:.3f} | "
+                f"{thr} | {prec} | {rec} | {r['brier']:.3f} |"
+            )
         lines.append("")
     return "\n".join(lines)
 
