@@ -1,0 +1,275 @@
+{
+  "full_session": {
+    "baseline": {
+      "average_precision": 0.15649324047521507,
+      "roc_auc": 0.5,
+      "brier": 0.13200314811778371,
+      "threshold": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_rate": 0.0,
+      "prevalence": 0.15649324047521507
+    },
+    "knn": {
+      "average_precision": 0.7151154042854572,
+      "roc_auc": 0.913963470296413,
+      "brier": 0.07454846143014844,
+      "threshold": 0.3118590567422357,
+      "precision": 0.6101321585903083,
+      "recall": 0.725130890052356,
+      "positive_rate": 0.18598934862761163,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.711305263125506,
+      "ap_ci95": [
+        0.6681815779849436,
+        0.7586615693916966
+      ],
+      "best_params": {
+        "n_neighbors": 45,
+        "weights": "distance"
+      }
+    },
+    "logreg": {
+      "average_precision": 0.6968289092891153,
+      "roc_auc": 0.922387729518472,
+      "brier": 0.07437418982303709,
+      "threshold": 0.29247186725948504,
+      "precision": 0.6255707762557078,
+      "recall": 0.7172774869109948,
+      "positive_rate": 0.17943465792707908,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.6849198109923361,
+      "ap_ci95": [
+        0.649658956113921,
+        0.7515487966339615
+      ],
+      "best_params": {
+        "C": 0.1
+      }
+    },
+    "catboost": {
+      "average_precision": 0.7524384981096995,
+      "roc_auc": 0.936431551940275,
+      "brier": 0.06921298912384963,
+      "threshold": 0.3250133323231626,
+      "precision": 0.6374133949191686,
+      "recall": 0.7225130890052356,
+      "positive_rate": 0.17738631708316263,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.752440645203768,
+      "ap_ci95": [
+        0.7105565469291668,
+        0.7939364774598141
+      ],
+      "best_params": {
+        "depth": 6,
+        "learning_rate": 0.03
+      }
+    },
+    "_meta": {
+      "feature_set": "full_session",
+      "features": [
+        "SpecialDay",
+        "Month",
+        "OperatingSystems",
+        "Browser",
+        "Region",
+        "TrafficType",
+        "VisitorType",
+        "Weekend",
+        "Administrative",
+        "Administrative_Duration",
+        "Informational",
+        "Informational_Duration",
+        "ProductRelated",
+        "ProductRelated_Duration",
+        "BounceRates",
+        "ExitRates",
+        "PageValues"
+      ],
+      "best_model_by_cv_ap": "catboost",
+      "n_train": 9764,
+      "n_test": 2441,
+      "train_prevalence": 0.15628840639082342,
+      "test_prevalence": 0.15649324047521507
+    }
+  },
+  "live_session": {
+    "baseline": {
+      "average_precision": 0.15649324047521507,
+      "roc_auc": 0.5,
+      "brier": 0.13200314811778371,
+      "threshold": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_rate": 0.0,
+      "prevalence": 0.15649324047521507
+    },
+    "knn": {
+      "average_precision": 0.3197027140507519,
+      "roc_auc": 0.7368556891084728,
+      "brier": 0.11976939016000432,
+      "threshold": 0.19694094396548256,
+      "precision": 0.2863636363636364,
+      "recall": 0.6596858638743456,
+      "positive_rate": 0.3605079885292913,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.3211419006532908,
+      "ap_ci95": [
+        0.283262182700349,
+        0.364458200154292
+      ],
+      "best_params": {
+        "n_neighbors": 75,
+        "weights": "distance"
+      }
+    },
+    "logreg": {
+      "average_precision": 0.3339354727804562,
+      "roc_auc": 0.751291101002113,
+      "brier": 0.11829203489310618,
+      "threshold": 0.17559935153156464,
+      "precision": 0.2906178489702517,
+      "recall": 0.6649214659685864,
+      "positive_rate": 0.35804997951659157,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.3249403533490092,
+      "ap_ci95": [
+        0.2962915022760234,
+        0.3826802778161467
+      ],
+      "best_params": {
+        "C": 0.1
+      }
+    },
+    "catboost": {
+      "average_precision": 0.3519433906864945,
+      "roc_auc": 0.7733307227368544,
+      "brier": 0.11579875913151941,
+      "threshold": 0.196084422016479,
+      "precision": 0.32222222222222224,
+      "recall": 0.6073298429319371,
+      "positive_rate": 0.2949610815239656,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.35669669101300217,
+      "ap_ci95": [
+        0.31373719662013855,
+        0.4017534907641836
+      ],
+      "best_params": {
+        "depth": 6,
+        "learning_rate": 0.03
+      }
+    },
+    "_meta": {
+      "feature_set": "live_session",
+      "features": [
+        "SpecialDay",
+        "Month",
+        "OperatingSystems",
+        "Browser",
+        "Region",
+        "TrafficType",
+        "VisitorType",
+        "Weekend",
+        "Administrative",
+        "Administrative_Duration",
+        "Informational",
+        "Informational_Duration",
+        "ProductRelated",
+        "ProductRelated_Duration"
+      ],
+      "best_model_by_cv_ap": "catboost",
+      "n_train": 9764,
+      "n_test": 2441,
+      "train_prevalence": 0.15628840639082342,
+      "test_prevalence": 0.15649324047521507
+    }
+  },
+  "session_start": {
+    "baseline": {
+      "average_precision": 0.15649324047521507,
+      "roc_auc": 0.5,
+      "brier": 0.13200314811778371,
+      "threshold": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_rate": 0.0,
+      "prevalence": 0.15649324047521507
+    },
+    "knn": {
+      "average_precision": 0.2619444640835257,
+      "roc_auc": 0.6766640645461504,
+      "brier": 0.12523552278210204,
+      "threshold": 0.17333333333333334,
+      "precision": 0.24680432645034414,
+      "recall": 0.6570680628272252,
+      "positive_rate": 0.4166325276526014,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.24998584982646016,
+      "ap_ci95": [
+        0.23156583127958613,
+        0.3013427446570676
+      ],
+      "best_params": {
+        "n_neighbors": 75,
+        "weights": "uniform"
+      }
+    },
+    "logreg": {
+      "average_precision": 0.2797493902085738,
+      "roc_auc": 0.7024028082559266,
+      "brier": 0.12328537852555238,
+      "threshold": 0.16427931371409116,
+      "precision": 0.25895598771750256,
+      "recall": 0.662303664921466,
+      "positive_rate": 0.40024580090127,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.27123233420102244,
+      "ap_ci95": [
+        0.24712390412265503,
+        0.321518813529906
+      ],
+      "best_params": {
+        "C": 0.1
+      }
+    },
+    "catboost": {
+      "average_precision": 0.2840359169995513,
+      "roc_auc": 0.6930974727222333,
+      "brier": 0.12389152869494068,
+      "threshold": 0.18539018815144448,
+      "precision": 0.27367055771725035,
+      "recall": 0.5523560209424084,
+      "positive_rate": 0.31585415813191314,
+      "prevalence": 0.15649324047521507,
+      "cv_average_precision": 0.2762434018256531,
+      "ap_ci95": [
+        0.24741469148085662,
+        0.32587739478158895
+      ],
+      "best_params": {
+        "depth": 4,
+        "learning_rate": 0.08
+      }
+    },
+    "_meta": {
+      "feature_set": "session_start",
+      "features": [
+        "SpecialDay",
+        "Month",
+        "OperatingSystems",
+        "Browser",
+        "Region",
+        "TrafficType",
+        "VisitorType",
+        "Weekend"
+      ],
+      "best_model_by_cv_ap": "catboost",
+      "n_train": 9764,
+      "n_test": 2441,
+      "train_prevalence": 0.15628840639082342,
+      "test_prevalence": 0.15649324047521507
+    }
+  }
+}
