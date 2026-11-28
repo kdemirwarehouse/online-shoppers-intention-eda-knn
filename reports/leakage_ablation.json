@@ -1,0 +1,22 @@
+{
+  "all 17 features": {
+    "logreg": 0.6945768497439773,
+    "catboost": 0.7291210106892073
+  },
+  "minus PageValues": {
+    "logreg": 0.3370756714503584,
+    "catboost": 0.344712525992077
+  },
+  "minus BounceRates, ExitRates": {
+    "logreg": 0.6886656874691135,
+    "catboost": 0.7233339744141996
+  },
+  "minus all three (live_session)": {
+    "logreg": 0.32732636016950756,
+    "catboost": 0.33422886209014596
+  },
+  "PageValues alone": {
+    "logreg": 0.621482066439575,
+    "catboost": 0.6126579389602559
+  }
+}
