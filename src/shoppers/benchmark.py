@@ -67,9 +67,7 @@ def run(feature_set: str, out_dir: Path, models_dir: Path) -> dict:
         res["best_params"] = {k.removeprefix("model__"): v for k, v in gs.best_params_.items()}
         results[name] = res
         fitted[name] = (best, thr, res["cv_average_precision"])
-        PrecisionRecallDisplay.from_predictions(
-            y_te, test_scores, name=f"{LABELS[name]} (AP={res['average_precision']:.3f})", ax=ax
-        )
+        PrecisionRecallDisplay.from_predictions(y_te, test_scores, name=LABELS[name], ax=ax)
         print(
             f"[{feature_set}] {name}: AP={res['average_precision']:.3f} "
             f"P={res['precision']:.3f} R={res['recall']:.3f} thr={thr:.3f}"
