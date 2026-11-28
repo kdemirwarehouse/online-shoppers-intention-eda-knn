@@ -77,6 +77,11 @@ CATEGORICAL = ["Month", "OperatingSystems", "Browser", "Region", "TrafficType", 
 PASSTHROUGH = ["SpecialDay", "Weekend"]
 
 
+def _to_str(x):
+    """Cast to str (module-level so fitted pipelines stay picklable)."""
+    return x.astype(str)
+
+
 def build_preprocessor(columns: list[str]) -> ColumnTransformer:
     """Imputation + log1p/standardisation for numerics, one-hot for categoricals.
 
@@ -98,9 +103,7 @@ def build_preprocessor(columns: list[str]) -> ColumnTransformer:
         transformers.append(("num", log_pipe, log_cols))
     if cat_cols:
         # Categorical ids are cast to str so integer codes are not treated as magnitudes.
-        cast = FunctionTransformer(
-            lambda x: x.astype(str), feature_names_out="one-to-one"
-        )
+        cast = FunctionTransformer(_to_str, feature_names_out="one-to-one")
         cat_pipe = Pipeline(
             [
                 ("to_str", cast),
